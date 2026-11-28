@@ -170,29 +170,4 @@ SELECT * FROM approvals;
 ```
 Tables are generated automatically by Hibernate when services start (`ddl-auto=update`).
 
-## 8. Common errors
 
-- **Connection refused to localhost:5432:** start PostgreSQL service or run `docker compose up -d postgres`.
-- **password authentication failed:** correct `DB_USERNAME` and `DB_PASSWORD` in your environment.
-- **401 Unauthorized:** login again; token expires after 60 minutes; use `Authorization: Bearer <token>`.
-- **503 Service Unavailable:** start Eureka and the target service; check `http://localhost:8761`.
-- **Port already in use:** stop the old Java process or change that service's `server.port`.
-- **Policy not found:** create the policy first, then submit the claim.
-- **Claim workflow call failed:** for this local demo, Claim Service calls policy on `localhost:8082` and approval on `localhost:8084`; start both services.
-
-## 9. Review-1 / 10-mark demonstration checklist
-
-1. Explain requirements: policy validation, claim submission, automated decision, status tracking.
-2. Show independent services and Eureka registrations.
-3. Login and show JWT token.
-4. Show API Gateway as the single entry point.
-5. Create, read, update and delete a policy.
-6. Submit a claim and explain `Claim -> Policy -> Approval`.
-7. Show approved and rejected cases.
-8. Show PostgreSQL tables and saved records.
-9. Start two Claim Service instances and show both in Eureka.
-10. Explain that the Gateway uses `lb://claim-service` discovery-based routing.
-
-## Notes / scope
-
-This is an academic working starter with JWT-protected business APIs and a demo login account. For production, use a database-backed user store, store secrets outside source control, add role-based authorization, use service-to-service authentication, avoid hard-coded internal URLs, add tests, validation, audit logs, and distributed tracing. The claim workflow uses direct local URLs for the Policy and Approval calls so it is straightforward to run and demonstrate on one computer.
